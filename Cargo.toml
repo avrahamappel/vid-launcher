@@ -3,6 +3,10 @@ name = "vid-launcher"
 version = "3.0.0"
 edition = "2024"
 
+[lib]
+name = "vid_launcher"
+crate-type = ["rlib", "cdylib"]
+
 [dependencies]
 async-fs = "2.2.0"
 async-io = "2.6.0"
@@ -10,6 +14,10 @@ async-process = "2.5.0"
 iced = { version = "0.14.0", features = ["image"] }
 md5 = "0.8.1"
 rand = "0.10.0"
+
+[target.'cfg(target_os = "android")'.dependencies]
+android-activity = { version = "0.6", features = ["native-activity"] }
+android_logger = "0.15"
 
 [dev-dependencies]
 tempfile = "3"
